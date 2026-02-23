@@ -32,6 +32,26 @@ Given a resume and job description, the model classifies the match as:
 
 ---
 
+## Visualizations
+
+### 1. Training Convergence & Loss Curve
+The model learned smoothly with a lowered learning rate and gradient clipping, preventing the NaN loss seen in the earlier baseline.
+![Training Loss Curve](training_loss_curve.png)
+
+### 2. In-Distribution Confusion Matrix
+Initial testing showed 100% accuracy on the test split. However, this was due to class imbalance and template memorization (see investigation below).
+![Confusion Matrix](confusion_matrix.png)
+
+### 3. Out-of-Distribution (OOD) Evaluation
+To benchmark the true performance, I evaluated the model on handwritten OOD test cases representing real-world scenarios.
+![OOD Evaluation](ood_evaluation.png)
+
+### 4. A/B Testing & Statistical Significance
+Compared to simple baselines, our fine-tuned QLoRA model shows a statistically significant improvement.
+![A/B Test Results](ab_test_results.png)
+
+---
+
 ## Why 100% Accuracy Was a Red Flag
 
 The initial evaluation showed 100% accuracy. Instead of celebrating, I investigated:
